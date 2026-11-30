@@ -1,5 +1,9 @@
 ---
-home: true
+type: home
+
+hero:
+    name: Sierra Softworks Schemas
+    tagline: Schema files used by Sierra Softworks tools, and their documentation.
 ---
 
 This website is the canonical source of schema definitions for tools

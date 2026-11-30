@@ -1,7 +1,7 @@
 import { dirname, join } from "path"
 import { defineUserConfig, PageHeader } from 'vuepress'
 import { viteBundler } from "@vuepress/bundler-vite"
-import { themeClassic } from '@vuepress/theme-classic'
+import { defaultTheme } from '@vuepress/theme-default'
 import { path, fs } from '@vuepress/utils'
 
 import { googleAnalyticsPlugin } from '@vuepress/plugin-google-analytics'
@@ -34,7 +34,9 @@ export default defineUserConfig({
     }],
   ],
 
-  bundler: viteBundler(),
+  // The theme helper imports a VuePress `@temp` module, which only resolves when
+  // it is bundled into the SSR build rather than loaded from node_modules.
+  bundler: viteBundler({ viteOptions: { ssr: { noExternal: ['@vuepress/theme-helper'] } } }),
 
   extendsPage(page, app) {
     const fixedHeaders = page.headers || []
@@ -51,12 +53,19 @@ export default defineUserConfig({
     })
   },
 
-  theme: themeClassic({
+  theme: defaultTheme({
     logo: 'https://cdn.sierrasoftworks.com/logos/icon.png',
 
-    docsRepo: "SierraSoftworks/schemas",
-    repo: "SierraSoftworks/schemas",
-    navbar: [
+    socialLinks: [
+      { icon: "github", link: "https://github.com/SierraSoftworks/schemas" },
+    ],
+
+    editLink: {
+      pattern: "https://github.com/SierraSoftworks/schemas/edit/main/docs/:path",
+      text: "Edit this page on GitHub",
+    },
+
+    nav: [
       {
         text: "Schemas",
         link: "/schemas.md"
@@ -72,23 +81,23 @@ export default defineUserConfig({
       '/': [
         {
           text: "Schemas",
-          children: [
-            '/schemas.md'
+          items: [
+            { link: '/schemas.md' }
           ]
         },
         {
           text: "Config",
-          children: [
-            '/git-tool/README.md',
-            '/wkd/README.md',
+          items: [
+            { link: '/git-tool/README.md' },
+            { link: '/wkd/README.md' },
           ]
         },
         {
           text: "APIs",
-          children: [
-            '/bender/README.md',
-            '/rex/README.md',
-            '/roadmap/README.md',
+          items: [
+            { link: '/bender/README.md' },
+            { link: '/rex/README.md' },
+            { link: '/roadmap/README.md' },
           ]
         }
       ]
